@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pinedale to Southern Indiana drive plan</title>
+<meta name="claude:search" content="A two-day winter road-trip plan for driving a loaded pickup from western Wyoming to southern Indiana, with an interactive route map you can switch between a detailed modern terrain map and an old western-style parchment map. Shows stops for fuel, meals and a hotel, sun-glare and high-wind stretches, and the forecast along the way. Like a trip planner or route guide.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Rye&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1720);--ink:light-dark(#0f1d2b,#e8eef4);--mute:light-dark(#4f5f6e,#9fb0bf);--band:#2f6f98;--band2:light-dark(#e9f2f8,#14212c);--acc:#e4572e;--rule:light-dark(#d9e1e8,#24323f);--card:light-dark(#f5f8fa,#15202a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,52px);font-weight:700}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:600;margin-bottom:12px}
+h3{font-size:22px;font-weight:600;margin-bottom:6px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+header{background:var(--band);color:#fff;padding:28px 0 22px}
+header p{margin:10px 0 0;max-width:70ch;font-size:17px;color:#e6f1f8}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 22px;margin-top:20px}
+.figs b{display:block;font:700 34px/1 "Barlow Condensed",sans-serif}
+.figs span{font-size:14px;color:#d6e8f3}
+.figs .warn b{color:#ffd0c2}
+.mapbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:12px 0}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.seg button{font:600 16px Inter,sans-serif;border:0;background:transparent;color:var(--ink);padding:0 18px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute)}
+.key i{display:inline-block;width:26px;height:6px;border-radius:3px;vertical-align:middle;margin-right:6px}
+#map{height:min(72vh,720px);min-height:420px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:#c9d8c0}
+#map.west{background:#d9c49a}
+.leaflet-container{font:14px Inter,sans-serif}
+.lbl{white-space:nowrap;font:600 12px Inter,sans-serif;color:#1d2a36;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff}
+.lbl.big{font-size:13.5px}
+.lo .lbl.sm{display:none}
+.west .lbl{font:15px "IM Fell English",serif;color:#3b2410;text-shadow:0 0 3px #ecdcb6,0 0 3px #ecdcb6}
+.west .lbl.big{font:17px "IM Fell English SC",serif}
+.west .lbl.st{font:italic 20px "IM Fell English",serif;color:#6b4a26;letter-spacing:.12em;opacity:.8}
+.lbl.st{font:600 13px Inter,sans-serif;color:#51606d;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.pin{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#1f5fd1;color:#fff;font:700 13px Inter,sans-serif;border:2px solid #fff;box-shadow:0 1px 4px #0006}
+.pin.h{background:#0f1d2b}.pin.w{background:var(--acc)}.pin.e{background:#13804a}
+.west .pin{background:#7a1f12;border-color:#f1e3bf;font:15px Rye,serif;border-radius:4px;transform:rotate(45deg)}
+.west .pin span{transform:rotate(-45deg)}
+.west .pin.w{background:#2f2a1c}
+.leaflet-popup-content{font:14px/1.45 Inter,sans-serif;margin:12px 14px}
+.west .leaflet-popup-content{font:16px/1.35 "IM Fell English",serif}
+.west .leaflet-popup-content-wrapper,.west .leaflet-popup-tip{background:#f1e3bf;color:#2e1d0c}
+.cart{position:absolute;z-index:500;left:14px;bottom:18px;max-width:min(330px,70%);padding:12px 16px;background:#efdfb8ee;border:3px double #5a3a1a;color:#3b2410;font:16px/1.2 "IM Fell English",serif;text-align:center;pointer-events:none;display:none}
+.cart b{display:block;font:22px/1.1 Rye,serif;color:#6e1c10;margin:2px 0 4px}
+.rose{position:absolute;z-index:500;right:14px;top:14px;width:110px;height:110px;pointer-events:none;display:none}
+.west .cart,.west .rose{display:block}
+@media(max-width:600px){.cart{font-size:12px;max-width:58%;padding:6px 9px;bottom:22px;left:8px}.cart b{font-size:16px}.rose{width:64px;height:64px;right:8px;top:8px}#map{height:62vh}}
+section{padding:36px 0;border-bottom:1px solid var(--rule)}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:28px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--rule)}
+.tl time{font:600 18px/1.2 "Barlow Condensed",sans-serif}
+.tl time small{display:block;font:500 13px Inter,sans-serif;color:var(--mute)}
+.tl strong{display:block}
+.tl p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.tl .hot strong{color:var(--acc)}
+.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:6px;padding:1px 8px;margin:4px 6px 0 0;background:var(--band2)}
+.tag.r{background:#e4572e22;color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
+.card{background:var(--card);border-radius:12px;padding:18px}
+.card p,.card ul{margin:6px 0 0;font-size:15.5px}
+.card ul{padding-left:18px}
+.bars{display:grid;gap:8px;max-width:900px}
+.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 7.5em;gap:12px;align-items:center;font-size:15px}
+.bar div{height:22px;border-radius:5px;background:#9fb6c8}
+.bar.best div{background:var(--band)}
+.bar.best{font-weight:600}
+.bar em{font-style:normal;color:var(--mute);text-align:right}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) 6.5em}.bar div{grid-column:1/-1;grid-row:2}}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td.r{color:var(--acc);font-weight:600}
+footer{padding:28px 0 44px;color:var(--mute);font-size:14px}
+footer ul{padding-left:18px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <h1>Leave Sunday 8:30, sleep in Lincoln, home Monday night</h1>
+  <p>Pinedale, WY to Jeffersonville, IN in a loaded 2019 Chevy Colorado ZR2. Both days are forecast dry from end to end. The one real hazard is strong wind on I-80 between Rawlins and Laramie around midday Sunday. Leaving on time matters: snow reaches southern Wyoming Monday afternoon, after he has left the state.</p>
+  <div class="figs">
+   <div><b>1,503 mi</b><span>US-191, I-80, I-29, I-70, I-64</span></div>
+   <div><b>≈22¾ h</b><span>driving, plus about 3 h of stops</span></div>
+   <div><b>Mon ≈8:40 PM</b><span>arrival, Eastern time</span></div>
+   <div class="warn"><b>≈60 mph</b><span>wind gusts at Elk Mountain–Arlington, about 12:40–1:15 PM Sunday</span></div>
+  </div>
+ </div>
+</header>
+
+<div class="wrap mapbar">
+ <div class="seg" role="group" aria-label="Map style">
+  <button id="b-modern" aria-pressed="true">Modern detail</button>
+  <button id="b-west" aria-pressed="false">Old western map</button>
+ </div>
+ <div class="key">
+  <span><i style="background:#1f5fd1"></i>Route</span>
+  <span><i style="background:#f2b705"></i>Sun glare ahead</span>
+  <span><i style="background:#e4572e88;height:12px"></i>High wind</span>
+  <span><i style="background:repeating-linear-gradient(90deg,#24344a 0 6px,transparent 6px 10px)"></i>After dark</span>
+ </div>
+</div>
+<div id="map" role="region" aria-label="Route map">
+ <div class="cart">A Map of the<b>Overland Trail Home</b>From Pinedale in the Wind River country, across the Great Divide Basin &amp; the Platte, to the Falls of the Ohio<br><i>December, 2026</i></div>
+ <svg class="rose" viewBox="-60 -60 120 120" aria-hidden="true"><g fill="none" stroke="#4a2e14" stroke-width="1.2"><circle r="44"/><circle r="38"/></g><g fill="#4a2e14"><path d="M0-56 6-6 0 0-6-6z"/><path d="M0 56 6 6 0 0-6 6z" fill="#b79a68"/><path d="M56 0 6 6 0 0 6-6z" fill="#b79a68"/><path d="M-56 0-6 6 0 0-6-6z" fill="#b79a68"/><path d="M28-28 3 0 0 0 0-3z" opacity=".6"/><path d="M-28 28-3 0 0 0 0 3z" opacity=".6"/><path d="M28 28 0 3 0 0 3 0z" opacity=".6"/><path d="M-28-28 0-3 0 0-3 0z" opacity=".6"/></g><text y="-46" text-anchor="middle" font-family="Rye" font-size="13" fill="#6e1c10" dy="-2">N</text></svg>
+</div>
+
+<section class="wrap" id="plan">
+ <h2>The two days</h2>
+ <div class="days">
+  <div>
+   <h3>Sunday, Dec 20: Pinedale to Lincoln, NE (793 mi)</h3>
+   <ol class="tl" id="day1"></ol>
+  </div>
+  <div>
+   <h3>Monday, Dec 21: Lincoln to Jeffersonville, IN (710 mi)</h3>
+   <ol class="tl" id="day2"></ol>
+  </div>
+ </div>
+ <p style="color:var(--mute);font-size:14px;margin-top:14px">Times assume interstate speed limits with normal traffic (route timing from OpenStreetMap routing, adjusted to real-world pace), so treat each one as ±20 minutes. Meal and fuel stops are suggested exit areas, not specific businesses.</p>
+</section>
+
+<section class="wrap" id="hazards">
+ <h2>What to watch for</h2>
+ <div class="grid">
+  <div class="card"><h3>Wind: Rawlins to Laramie</h3><p>Sunday forecast at Arlington: west-southwest 30–40 mph, gusts <b>62 mph at 11 AM</b>, easing to 51 mph by 4 PM. Rawlins gusts around 40, Cheyenne 38. He passes Elk Mountain–Arlington about 12:40–1:15 PM.</p><ul><li>The wind comes from behind him and to the right, so it pushes more than it shoves sideways. Expect sudden lurches on the open stretches and bridges.</li><li>WYDOT often closes this stretch to “light, high-profile vehicles”. A loaded pickup usually isn't restricted, but a camper shell, rooftop box or trailer changes that.</li><li>Strap and cover everything in the bed. Loose gear is what goes over the side.</li><li>Check WYDOT at lunch in Rawlins. If the road is closed, wait there: there is no good detour, and the gusts ease through the afternoon.</li></ul></div>
+  <div class="card"><h3>Sun glare: two windows</h3><p>The December sun is low and in the southeast all morning, and both mornings start heading southeast.</p><ul><li><b>Sun 8:35–9:35 AM MST</b>, US-191 Pinedale to Farson: the sun is 6–14° up and nearly dead ahead, reflecting off snow-covered sagebrush. This is the worst glare of the trip. It stays moderate to Rock Springs and for the first 30 miles of I-80.</li><li><b>Mon 7:50–9:15 AM CST</b>, NE-2 and I-29 from Nebraska City to St. Joseph: the sun is low and straight ahead. It stays moderate until Kansas City.</li><li>Afternoons are easy, with the sun behind him. Bring polarized sunglasses, clean the inside of the windshield, and leave more following distance.</li></ul></div>
+  <div class="card"><h3>Snow, ice and rain</h3><p>Snow cover models show bare ground along the whole route, with less than an inch around Pinedale. No snow, ice or rain is forecast on his roads Sunday or Monday.</p><ul><li>Pinedale is about 24°F before dawn, so watch for black ice in shaded spots and on bridges on US-191 early on.</li><li>The Winter Storm Watch for the Absaroka Mountains ends 11 AM Sunday and is well north of the route.</li><li>A front brings snow to southern Wyoming Monday afternoon (1–2 in. at Elk Mountain) and rain or snow to western Nebraska Monday night. By then he is in Missouri.</li></ul></div>
+  <div class="card"><h3>If he leaves late</h3><p>Every hour of delay pushes him further into the wind window at Arlington. A full day's delay means snow showers and 20–35 mph wind on I-80 Monday, then single-digit temperatures Monday night. The Sunday 8:30 start is the right call.</p></div>
+  <div class="card"><h3>Truck and load</h3><ul><li>The ZR2's lift and tall off-road tires make it more sensitive to crosswind than a stock pickup. Keep both hands on the wheel through the Arlington area.</li><li>Fuel: plan on 14–16 mpg loaded at 75–80 mph. That's about 250 safe miles per tank, and every leg below is shorter. In Wyoming, fill up below half a tank.</li><li>Set tire pressure to the door-placard figure for a loaded truck.</li><li>Carry a winter kit: blanket, water, snacks, a phone charger and a shovel. Cell coverage is spotty between Rawlins and Laramie.</li></ul></div>
+  <div class="card"><h3>Night driving</h3><p>Sunset is about 4:25 PM MST Sunday near Sidney, so he drives about 5 hours after dark to Lincoln. The roads are dry, flat and divided interstate, and temperatures stay in the 30s. Monday he drives about 3½ hours after dark from Mt. Vernon, IL. If he's tired Sunday night, Kearney (exit 272) and York (exit 353) both have plenty of chain hotels.</p></div>
+ </div>
+</section>
+
+<section class="wrap" id="routes">
+ <h2>Why this route: I-80, then cut diagonally to I-29 and I-70</h2>
+ <p style="max-width:70ch;margin:0 0 16px">All six options start the same way, US-191 to I-80. Leaving I-80 at Lincoln on a four-lane diagonal to Nebraska City, then taking I-29 and I-70 through Kansas City and St. Louis, is the shortest and fastest. The northern route through Lander and Casper avoids the Arlington wind but trades it for worse gusts (forecast up to 64 mph at Casper) plus South Pass, and it adds 2 hours.</p>
+ <div class="bars" id="bars"></div>
+</section>
+
+<section class="wrap" id="weather">
+ <h2>Forecast along the way</h2>
+ <div class="scroll">
+ <table class="stack">
+  <thead><tr><th>Place</th><th>When he's there</th><th>Sky</th><th>Temp</th><th>Wind</th></tr></thead>
+  <tbody id="wx"></tbody>
+ </table>
+ </div>
+</section>
+
+<section class="wrap" id="check">
+ <h2>Checks before and during the drive</h2>
+ <div class="grid">
+  <div class="card"><h3>Saturday night</h3><ul><li>Fill the tank in Pinedale.</li><li>Re-check the forecast: <a href="https://www.weather.gov/riw/">NWS Riverton</a> and <a href="https://www.weather.gov/cys/">NWS Cheyenne</a> (they cover Rawlins to Cheyenne).</li><li>Load, strap and tarp the bed.</li></ul></div>
+  <div class="card"><h3>Road status</h3><ul><li>Wyoming: <a href="https://www.wyoroad.info/">wyoroad.info</a> or the WYDOT 511 app. Check before Rock Springs and again at Rawlins.</li><li>Nebraska: <a href="https://new.511.nebraska.gov/">511.nebraska.gov</a></li><li>Missouri: <a href="https://traveler.modot.org/map/">MoDOT traveler map</a></li><li>Illinois and Indiana: <a href="https://www.gettingaroundillinois.com/">Getting Around Illinois</a>, <a href="https://511in.org/">511in.org</a></li></ul></div>
+  <div class="card"><h3>Hotel in Lincoln</h3><p>The I-80 exit 403 (N. 27th St) area has several mid-range chain hotels, such as Hampton Inn, Holiday Inn Express and Fairfield, plus 24-hour fuel. Book a room with free cancellation on Saturday. Monday morning, take I-80 west for 6 miles to exit 397 (US-77 south), or cut across town to US-77.</p></div>
+ </div>
+</section>
+
+<footer class="wrap">
+ Forecasts were pulled Friday Dec 18, about 1 PM Eastern, from the National Weather Service: point forecasts for 31 towns, hourly wind and gust data for Wyoming I-80, and active alerts. Snow depth and sunrise/sunset times came from Open-Meteo. Routes came from OpenStreetMap (OSRM). Sun angles were calculated for each 5-minute stretch of the drive. The map uses AWS Terrain Tiles elevation, Natural Earth roads, rivers, lakes and cities, and US Census state outlines. Forecasts two days out can change, so re-check Saturday evening.
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="data.js"></script>
+<script>
+{
+const T=window.TRIP;
+const stops=[
+ {n:'Pinedale',ll:[42.8666,-109.861],k:'e',s:'A',t:'Sun 8:30 AM MST',d:'Depart with a full tank. 37°F at departure, partly sunny, high 40°F.'},
+ {n:'Rawlins, exits 211–214',ll:[41.791,-107.239],k:'',s:'1',t:'Sun ≈11:35 AM MST',d:'Fuel and lunch, 40 min. Check WYDOT for Elk Mountain–Arlington before leaving. SW wind 30 mph, gusts ~40.'},
+ {n:'Elk Mountain–Arlington',ll:[41.62,-106.28],k:'w',s:'!',t:'Sun ≈12:40–1:15 PM MST',d:'Strongest wind of the trip: WSW 30–40 mph, gusts 55–62 mph. Dry, sunny, 42°F.'},
+ {n:'Sidney, NE, exit 59',ll:[41.11,-102.98],k:'',s:'2',t:'Sun ≈3:50 PM MST',d:'Fuel and stretch, 20 min. 57°F, light wind. Sunset 4:25 PM MST.'},
+ {n:'Kearney, NE, exit 272',ll:[40.67,-99.08],k:'',s:'3',t:'Sun ≈8:10 PM CST',d:'Fuel and dinner, 45 min. 34°F, clear. Plenty of chain hotels here if he is tired.'},
+ {n:'Lincoln, NE, exit 403',ll:[40.866,-96.676],k:'h',s:'H',t:'Sun ≈10:45 PM CST',d:'Hotel (mid-range chain cluster). Top off fuel tonight. Low 34°F, clear.'},
+ {n:'St. Joseph, MO',ll:[39.77,-94.80],k:'',s:'4',t:'Mon ≈9:15 AM CST',d:'Coffee and break, 20 min. The low morning glare ends around here. S wind gusting to 40.'},
+ {n:'Kingdom City, MO, exit 148',ll:[38.95,-91.94],k:'',s:'5',t:'Mon ≈12:45 PM CST',d:'Fuel and lunch, 40 min. Sunny, 63°F.'},
+ {n:'Mt. Vernon, IL, exit 95',ll:[38.30,-88.94],k:'',s:'6',t:'Mon ≈4:20 PM CST',d:'Fuel, 20 min. Sunset 4:38 PM CST. Backup hotel stop.'},
+ {n:'Home: Jeffersonville, IN',ll:[38.277,-85.737],k:'e',s:'B',t:'Mon ≈8:40 PM EST',d:'Arrive. Clear, about 45°F.'}];
+const d1=[
+ ['8:30 AM','MST','Depart Pinedale','Full tank. US-191 south. Partly sunny, 37°F.',['Glare 8:35–9:35']],
+ ['10:10 AM','MST','Rock Springs: onto I-80 east','Light wind. Check WYDOT here.',[]],
+ ['11:35 AM','MST','Rawlins: fuel and lunch (40 min)','Exits 211–214. Check WYDOT again before leaving.',[]],
+ ['12:40 PM','MST','Elk Mountain–Arlington','Gusts 55–62 mph from behind and to the right. Dry.',['High wind'],1],
+ ['1:40 PM','MST','Laramie, then Sherman Summit','8,640 ft. W wind 25–30 mph, gusts ~40. 39°F.',[]],
+ ['2:25 PM','MST','Cheyenne','Sunny, 55°F.',[]],
+ ['3:50 PM','MST','Sidney, NE: fuel (20 min)','Exit 59. Sunset 4:25 PM.',[]],
+ ['6:20 PM','CST','Clocks go forward an hour','Between Ogallala and North Platte.',['Dark from here']],
+ ['8:10 PM','CST','Kearney: fuel and dinner (45 min)','Exit 272. Clear, mid-30s.',[]],
+ ['10:45 PM','CST','Lincoln: hotel','Exit 403 area. Top off fuel before bed.',[]]];
+const d2=[
+ ['7:00 AM','CST','Leave Lincoln','US-77 south, then NE-2 to Nebraska City. Sunrise 7:47.',[]],
+ ['7:50 AM','CST','Cross the Missouri, onto I-29 south','Sun low and straight ahead until about 9:15.',['Glare 7:50–9:15']],
+ ['9:15 AM','CST','St. Joseph: coffee (20 min)','Gusty S wind, up to 40 mph, as a headwind.',[]],
+ ['10:30 AM','CST','Kansas City: I-435 to I-70 east','Crosswind from the right. Sunny, low 60s.',[]],
+ ['12:45 PM','CST','Kingdom City: fuel and lunch (40 min)','Exit 148.',[]],
+ ['2:55 PM','CST','St. Louis: cross into Illinois, onto I-64 east','Sunny, about 60°F.',[]],
+ ['4:20 PM','CST','Mt. Vernon, IL: fuel (20 min)','Exit 95. Sunset 4:38 PM.',['Dark from here']],
+ ['7:20 PM','EST','Clocks go forward an hour','Near the Spencer–Dubois county line, Indiana.',[]],
+ ['8:40 PM','EST','Home: Jeffersonville','Clear, about 45°F.',[]]];
+const tl=a=>a.map(r=>`<li class="${r[5]?'hot':''}"><time>${r[0]}<small>${r[1]}</small></time><div><strong>${r[2]}</strong><p>${r[3]}</p>${r[4].map(x=>`<span class="tag ${/Glare|wind/.test(x)?'r':''}">${x}</span>`).join('')}</div></li>`).join('');
+document.getElementById('day1').innerHTML=tl(d1);document.getElementById('day2').innerHTML=tl(d2);
+const rt=[['I-80, NE-2, I-29, I-70, I-64 (pick)',1505,22.8,1],['I-80, US-75, Topeka, I-70',1537,23.7],['I-80 to Omaha, I-29, I-70, I-64',1546,23.6],['I-80, Des Moines, I-74, Indianapolis',1569,23.9],['I-25 Denver, I-70 across Kansas',1555,24.0],['Lander and Casper, I-25, I-80',1610,24.8]];
+document.getElementById('bars').innerHTML=rt.map(r=>`<div class="bar ${r[3]?'best':''}"><span>${r[0]}</span><div style="width:${(r[2]/24.8*100).toFixed(1)}%"></div><em>${r[2]} h · ${r[1].toLocaleString()} mi</em></div>`).join('');
+const wx=[['Pinedale, WY','Sun 8:30 AM','Partly sunny','24→40°F','SE 8 mph'],['Rock Springs, WY','Sun 10 AM','Mostly sunny','34°F','S 5 mph'],['Rawlins, WY','Sun noon','Mostly sunny','40°F','SW 30, gusts 40'],['Arlington / Elk Mtn','Sun 1 PM','Mostly sunny','44°F','WSW 30–35, gusts 60',1],['Laramie Summit','Sun 2 PM','Mostly sunny','39°F','W 25–30, gusts ~40'],['Cheyenne, WY','Sun 2:25 PM','Mostly sunny','55°F','WSW 20, gusts 38'],['Sidney, NE','Sun 4 PM','Mostly sunny','57°F','WSW 10–15'],['North Platte, NE','Sun 6:30 PM','Mostly cloudy','~40°F','Light'],['Kearney, NE','Sun 8 PM','Partly cloudy','~38°F','5–10 mph'],['Lincoln, NE','Sun night','Mostly clear','34°F','Light'],['St. Joseph, MO','Mon 9 AM','Mostly sunny','~50°F','S 10–25, gusts 40',1],['Kansas City, MO','Mon 10:30 AM','Mostly sunny','~58°F','S 10–20, gusts 40',1],['Columbia, MO','Mon noon','Mostly sunny','63°F','S 5–15'],['St. Louis, MO','Mon 3 PM','Sunny','61°F','2–15 mph'],['Mt. Vernon, IL','Mon 4:20 PM','Sunny','57°F','S to 14'],['Evansville area, IN','Mon 6 PM','Clear','~48°F','S 3–9'],['Jeffersonville, IN','Mon 8:40 PM','Mostly clear','~45°F','8 mph']];
+document.getElementById('wx').innerHTML=wx.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="${r[5]?'r':''}">${r[4]}</td></tr>`).join('');
+
+if(window.L&&T){
+const ll=c=>[c[1],c[0]];
+const map=L.map('map',{scrollWheelZoom:false,zoomSnap:0.25,minZoom:3,maxZoom:11,maxBounds:L.latLngBounds(T.bounds).pad(0.05),attributionControl:true});
+map.attributionControl.setPrefix(false).addAttribution('Terrain: AWS Terrain Tiles · Natural Earth · OSM routing');
+const B=T.bounds;
+const fit=()=>map.fitBounds([[38.0,-110.2],[43.0,-85.6]],{padding:[6,6]});
+const style={
+ modern:{img:'terrain-modern.jpg',state:{color:'#5d6b78',weight:1.2,opacity:.7,dashArray:'6 4'},roadI:{color:'#c8462b',weight:2,opacity:.75},roadF:{color:'#8a6d3b',weight:1,opacity:.5},river:{color:'#4a8ec2',weight:1.3,opacity:.8},lake:{color:'#4a8ec2',weight:.5,fillColor:'#9cc7e6',fillOpacity:.9},casing:{color:'#fff',weight:9,opacity:.95},route:{color:'#1f5fd1',weight:5},glareH:{color:'#f2b705',weight:5,opacity:1},glareM:{color:'#f7d56b',weight:5,opacity:1},wind:{color:'#e4572e',weight:22,opacity:.35,lineCap:'round'},dark:{color:'#24344a',weight:2,dashArray:'4 6',opacity:.9}},
+ west:{img:'terrain-western.jpg',state:{color:'#6b4a26',weight:1.6,opacity:.6,dashArray:'2 5'},roadI:{color:'#5a3a1a',weight:.9,opacity:.35},roadF:{color:'#5a3a1a',weight:.6,opacity:.18},river:{color:'#3f6a7a',weight:1.6,opacity:.8},lake:{color:'#3f6a7a',weight:1,fillColor:'#a9b9a6',fillOpacity:.8},casing:{color:'#f1e3bf',weight:8,opacity:.8},route:{color:'#7a1f12',weight:3.5,dashArray:'10 5'},glareH:{color:'#c98a12',weight:4,opacity:.95,dashArray:'10 5'},glareM:{color:'#d8b15a',weight:4,opacity:.95,dashArray:'10 5'},wind:{color:'#7a1f12',weight:22,opacity:.18,lineCap:'round'},dark:{color:'#2f2a1c',weight:1.5,dashArray:'2 5',opacity:.8}}};
+const lbl=(c,t,cls)=>L.marker(c,{interactive:false,keyboard:false,icon:L.divIcon({className:'lbl '+(cls||''),html:t.replace(/[&<>]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[x])),iconSize:null,iconAnchor:[-6,8]})});
+const stLbl=[['WYOMING',42.6,-107.9],['NEBRASKA',41.75,-99.9],['COLORADO',39.6,-105.8],['KANSAS',38.6,-98.6],['IOWA',41.95,-93.6],['MISSOURI',38.35,-92.6],['ILLINOIS',39.6,-89.3],['INDIANA',39.8,-86.6],['UTAH',39.6,-111.6],['SOUTH DAKOTA',44.4,-100.2],['KENTUCKY',37.6,-85.6]];
+const westNames={WYOMING:'Wyoming Territory',NEBRASKA:'Nebraska',COLORADO:'Colorado',KANSAS:'Kansas',IOWA:'Iowa',MISSOURI:'Missouri',ILLINOIS:'Illinois',INDIANA:'Indiana',UTAH:'Utah',
+ 'SOUTH DAKOTA':'Dakota',KENTUCKY:'Kentucky'};
+let group=null;
+function draw(mode){
+ const S=style[mode];
+ if(group) group.remove();
+ group=L.layerGroup().addTo(map);
+ L.imageOverlay(S.img,B).addTo(group);
+ T.lakes.forEach(l=>L.polygon(l.c.map(ll),S.lake).addTo(group));
+ T.rivers.forEach(r=>L.polyline(r.c.map(ll),{...S.river,weight:S.river.weight*(r.s<=4?1.5:1)}).addTo(group));
+ T.states.forEach(s=>s.r.forEach(r=>L.polygon(r.map(ll),{...S.state,fill:false}).addTo(group)));
+ T.roads.forEach(r=>L.polyline(r.c.map(ll),r.l==='I'?S.roadI:S.roadF).addTo(group));
+ T.wind.forEach(w=>L.polyline(w.c.map(ll),S.wind).addTo(group));
+ L.polyline(T.route.map(ll),S.casing).addTo(group);
+ L.polyline(T.route.map(ll),S.route).addTo(group);
+ T.glare.forEach(g=>L.polyline(g.c.map(ll),g.v==='HIGH'?S.glareH:S.glareM).bindTooltip(`${g.v==='HIGH'?'Strong':'Moderate'} sun glare: ${g.t0} to ${g.t1}`,{sticky:true}).addTo(group));
+ T.dark.forEach(g=>L.polyline(g.c.map(ll),S.dark).bindTooltip(`After dark: ${g.t0} to ${g.t1}`,{sticky:true}).addTo(group));
+ stLbl.forEach(s=>lbl([s[1],s[2]],mode==='west'?westNames[s[0]]:s[0],'st').addTo(group));
+ const near=c=>T.route.some(r=>Math.hypot((r[0]-c[0])*0.77,r[1]-c[1])<(mode==='west'?0.9:1.4));
+ const towns=[['Pinedale',-109.861,42.867],['Farson',-109.452,42.109],['Rock Springs',-109.203,41.587],['Rawlins',-107.239,41.791],['Laramie',-105.591,41.311],['Sidney',-102.977,41.143],['Ogallala',-101.72,41.128],['North Platte',-100.765,41.123],['Kearney',-99.081,40.699],['York',-97.59,40.868],['Nebraska City',-95.86,40.676],['Mt. Vernon',-88.903,38.317],['Jeffersonville',-85.737,38.277]];
+ const have=new Set(towns.map(t=>t[0])),small=new Set(['Farson','Ogallala','York','Nebraska City','Mt. Vernon']);
+ T.places.filter(p=>p.p>(mode==='west'?100000:50000)&&near(p.c)&&!have.has(p.n)).concat(towns.map(t=>({n:t[0],p:0,c:[t[1],t[2]]}))).forEach(p=>{L.circleMarker(ll(p.c),{radius:p.p>500000?4:3,color:mode==='west'?'#3b2410':'#1d2a36',weight:1,fillColor:mode==='west'?'#3b2410':'#fff',fillOpacity:1}).addTo(group);lbl(ll(p.c),p.n,p.p>500000?'big':(small.has(p.n)||(p.p&&p.p<150000)?'sm':'')).addTo(group)});
+ if(mode==='west'){
+  [['Great Divide Basin',42.35,-108.6],['Medicine Bow Mts.',40.95,-106.9],['Sand Hills',42.15,-101.2],['Platte River',40.45,-99.9],['Missouri River',38.35,-93.0],['Mississippi River',37.75,-90.55],['Ohio River',37.7,-87.3],['Wind River Range',43.4,-109.9]].forEach(x=>lbl([x[1],x[2]],x[0],'st').addTo(group));
+ }
+ T.miles.forEach(m=>L.circleMarker([m[1],m[0]],{radius:2.5,color:mode==='west'?'#7a1f12':'#1f5fd1',weight:1,fillColor:'#fff',fillOpacity:1}).bindTooltip(`Mile ${m[2]}`).addTo(group));
+ stops.forEach(s=>L.marker(s.ll,{icon:L.divIcon({className:'',html:`<div class="pin ${s.k}"><span>${s.s}</span></div>`,iconSize:[28,28],iconAnchor:[14,14]}),keyboard:true,title:s.n}).bindPopup(`<b>${s.n}</b><br>${s.t}<br>${s.d}`).addTo(group));
+ document.getElementById('map').classList.toggle('west',mode==='west');
+ document.getElementById('b-modern').setAttribute('aria-pressed',mode==='modern');
+ document.getElementById('b-west').setAttribute('aria-pressed',mode==='west');
+}
+const zc=()=>document.getElementById('map').classList.toggle('lo',map.getZoom()<6);map.on('zoomend',zc);
+const pick=()=>draw(location.hash==='#western'?'west':'modern');
+document.getElementById('b-modern').onclick=()=>{history.replaceState(null,'','#modern');draw('modern')};
+document.getElementById('b-west').onclick=()=>{history.replaceState(null,'','#western');draw('west')};
+addEventListener('hashchange',pick);
+fit();pick();zc();
+map.on('click',()=>map.scrollWheelZoom.enable());map.getContainer().addEventListener('mouseleave',()=>map.scrollWheelZoom.disable());
+let touched=false;['pointerdown','keydown'].forEach(e=>map.getContainer().addEventListener(e,()=>touched=true,{passive:true}));
+const ro=new ResizeObserver(()=>{map.invalidateSize();if(!touched)fit()});ro.observe(map.getContainer());
+}
+}
+</script>
+</body>
+</html>

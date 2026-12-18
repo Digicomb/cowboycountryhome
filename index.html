@@ -39,6 +39,8 @@ header p{margin:10px 0 0;max-width:70ch;font-size:17px;color:#e6f1f8}
 .lbl{white-space:nowrap;font:600 12px Inter,sans-serif;color:#1d2a36;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff}
 .lbl.big{font-size:13.5px}
 .lo .lbl.sm{display:none}
+.vlo .lbl:not(.big){display:none}
+.seg button[data-z]{padding:0 12px;font-weight:500;font-size:15px}
 .west .lbl{font:15px "IM Fell English",serif;color:#3b2410;text-shadow:0 0 3px #ecdcb6,0 0 3px #ecdcb6}
 .west .lbl.big{font:17px "IM Fell English SC",serif}
 .west .lbl.st{font:italic 20px "IM Fell English",serif;color:#6b4a26;letter-spacing:.12em;opacity:.8}
@@ -55,7 +57,7 @@ header p{margin:10px 0 0;max-width:70ch;font-size:17px;color:#e6f1f8}
 .cart b{display:block;font:22px/1.1 Rye,serif;color:#6e1c10;margin:2px 0 4px}
 .rose{position:absolute;z-index:500;right:14px;top:14px;width:110px;height:110px;pointer-events:none;display:none}
 .west .cart,.west .rose{display:block}
-@media(max-width:600px){.cart{font-size:12px;max-width:58%;padding:6px 9px;bottom:22px;left:8px}.cart b{font-size:16px}.rose{width:64px;height:64px;right:8px;top:8px}#map{height:62vh}}
+@media(max-width:600px){.cart{font-size:0;max-width:58%;padding:6px 9px;bottom:22px;left:8px}.cart i{display:none}.cart b{font-size:16px}.rose{width:64px;height:64px;right:8px;top:8px}#map{height:62vh}}
 section{padding:36px 0;border-bottom:1px solid var(--rule)}
 .days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:28px}
 .tl{list-style:none;margin:0;padding:0}
@@ -107,6 +109,9 @@ footer ul{padding-left:18px}
  <div class="seg" role="group" aria-label="Map style">
   <button id="b-modern" aria-pressed="true">Modern detail</button>
   <button id="b-west" aria-pressed="false">Old western map</button>
+ </div>
+ <div class="seg" role="group" aria-label="Zoom to">
+  <button data-z="all">Whole trip</button><button data-z="d1">Sunday</button><button data-z="d2">Monday</button><button data-z="wy">Wyoming wind</button>
  </div>
  <div class="key">
   <span><i style="background:#1f5fd1"></i>Route</span>
@@ -262,7 +267,9 @@ function draw(mode){
  document.getElementById('b-modern').setAttribute('aria-pressed',mode==='modern');
  document.getElementById('b-west').setAttribute('aria-pressed',mode==='west');
 }
-const zc=()=>document.getElementById('map').classList.toggle('lo',map.getZoom()<6);map.on('zoomend',zc);
+const zc=()=>{const c=document.getElementById('map').classList,z=map.getZoom();c.toggle('lo',z<6);c.toggle('vlo',z<4.75)};
+const views={all:null,d1:[[40.4,-110.3],[43.1,-96.4]],d2:[[37.8,-96.9],[41.0,-85.4]],wy:[[40.9,-110.1],[43.1,-104.5]]};
+document.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{touched=true;const v=views[b.dataset.z];v?map.fitBounds(v,{padding:[8,8]}):fit();document.getElementById('map').scrollIntoView({behavior:'smooth',block:'nearest'})});map.on('zoomend',zc);
 const pick=()=>draw(location.hash==='#western'?'west':'modern');
 document.getElementById('b-modern').onclick=()=>{history.replaceState(null,'','#modern');draw('modern')};
 document.getElementById('b-west').onclick=()=>{history.replaceState(null,'','#western');draw('west')};

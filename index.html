@@ -34,30 +34,41 @@ header p{margin:10px 0 0;max-width:70ch;font-size:17px;color:#e6f1f8}
 .key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute)}
 .key i{display:inline-block;width:26px;height:6px;border-radius:3px;vertical-align:middle;margin-right:6px}
 #map{height:min(72vh,720px);min-height:420px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:#c9d8c0}
-#map.west{background:#d9c49a}
+#map.west{background:#4e3219}
+#map.west::after{content:"";position:absolute;inset:0;z-index:450;pointer-events:none;box-shadow:inset 0 0 0 6px #4e3219,inset 0 0 0 8px #c9b07c,inset 0 0 0 10px #4e3219,inset 0 0 70px 10px #4e321999}
+.west .leaflet-control-zoom a{background:#efdfb8;color:#4a2e14;border-color:#8a6a3e;font-family:Rye,serif}
+.west .leaflet-control-scale-line{background:#efdfb8cc;border-color:#4a2e14;color:#4a2e14;font:13px "IM Fell English",serif}
+.west .leaflet-control-attribution{background:#efdfb8bb;color:#4a2e14}
+.west .leaflet-control-attribution a{color:#4a2e14}
+.wm .k-r{background:repeating-linear-gradient(90deg,#a3341f 0 7px,transparent 7px 10px)!important}.wm .k-g{background:#d9a23a!important}
+.tw{display:block;width:7px;height:7px;background:#efdfb8;border:1.5px solid #3b2410;box-shadow:2px 2px 0 #3b241066}
+.tw.big{width:10px;height:10px;background:#3b2410;border-color:#3b2410}
 .leaflet-container{font:14px Inter,sans-serif}
 .lbl{white-space:nowrap;font:600 12px Inter,sans-serif;color:#1d2a36;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff}
 .lbl.big{font-size:13.5px}
 .lo .lbl.sm{display:none}
 .vlo .lbl:not(.big){display:none}
 .seg button[data-z]{padding:0 12px;font-weight:500;font-size:15px}
-.west .lbl{font:15px "IM Fell English",serif;color:#3b2410;text-shadow:0 0 3px #ecdcb6,0 0 3px #ecdcb6}
-.west .lbl.big{font:17px "IM Fell English SC",serif}
-.west .lbl.st{font:italic 20px "IM Fell English",serif;color:#6b4a26;letter-spacing:.12em;opacity:.8}
+.west .lbl{font:15px "IM Fell English",serif;color:#2e1c0c;text-shadow:0 0 2px #efdfb8,0 0 4px #efdfb8,0 0 6px #efdfb8}
+.west .lbl.big{font:18px "IM Fell English SC",serif;letter-spacing:.04em}
+.west .lbl.st{font:24px "IM Fell English SC",serif;color:#4a2e14;letter-spacing:.38em;opacity:.72;text-shadow:none}
+.west .lbl.ft{font:italic 16px "IM Fell English",serif;color:#5a3a1a;letter-spacing:.14em;opacity:.85;text-shadow:0 0 3px #efdfb8}
+.west .lbl.rv{font:italic 15px "IM Fell English",serif;color:#2f5560;letter-spacing:.1em;text-shadow:0 0 3px #e6dcbc}
 .lbl.st{font:600 13px Inter,sans-serif;color:#51606d;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
 .pin{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#1f5fd1;color:#fff;font:700 13px Inter,sans-serif;border:2px solid #fff;box-shadow:0 1px 4px #0006}
 .pin.h{background:#0f1d2b}.pin.w{background:var(--acc)}.pin.e{background:#13804a}
-.west .pin{background:#7a1f12;border-color:#f1e3bf;font:15px Rye,serif;border-radius:4px;transform:rotate(45deg)}
-.west .pin span{transform:rotate(-45deg)}
-.west .pin.w{background:#2f2a1c}
+.west .pin{background:#efdfb8;color:#7a1f12;border:2px solid #7a1f12;font:15px Rye,serif;box-shadow:0 0 0 2px #efdfb8,0 0 0 3.5px #7a1f12,2px 3px 5px #3b241066}
+.west .pin.h{background:#7a1f12;color:#efdfb8}
+.west .pin.e{background:#7a1f12;color:#efdfb8}
+.west .pin.w{background:#2e1c0c;color:#efdfb8;border-color:#2e1c0c;box-shadow:0 0 0 2px #efdfb8,0 0 0 3.5px #2e1c0c}
 .leaflet-popup-content{font:14px/1.45 Inter,sans-serif;margin:12px 14px}
 .west .leaflet-popup-content{font:16px/1.35 "IM Fell English",serif}
 .west .leaflet-popup-content-wrapper,.west .leaflet-popup-tip{background:#f1e3bf;color:#2e1d0c}
-.cart{position:absolute;z-index:500;left:14px;bottom:18px;max-width:min(330px,70%);padding:12px 16px;background:#efdfb8ee;border:3px double #5a3a1a;color:#3b2410;font:16px/1.2 "IM Fell English",serif;text-align:center;pointer-events:none;display:none}
+.cart{position:absolute;z-index:500;left:20px;bottom:24px;max-width:min(340px,70%);padding:12px 18px;background:#efdfb8f2;border:3px double #4a2e14;box-shadow:0 0 0 4px #efdfb8f2,0 0 0 5px #4a2e14,3px 4px 10px #2e1c0c80;color:#3b2410;font:16px/1.2 "IM Fell English",serif;text-align:center;pointer-events:none;display:none}
 .cart b{display:block;font:22px/1.1 Rye,serif;color:#6e1c10;margin:2px 0 4px}
-.rose{position:absolute;z-index:500;right:14px;top:14px;width:110px;height:110px;pointer-events:none;display:none}
+.rose{position:absolute;z-index:500;right:20px;top:20px;width:120px;height:120px;pointer-events:none;display:none}
 .west .cart,.west .rose{display:block}
-@media(max-width:600px){.cart{font-size:0;max-width:58%;padding:6px 9px;bottom:22px;left:8px}.cart i{display:none}.cart b{font-size:16px}.rose{width:64px;height:64px;right:8px;top:8px}#map{height:62vh}}
+@media(max-width:600px){.cart{font-size:0;max-width:58%;padding:6px 9px;bottom:22px;left:8px}.cart i{display:none}.west .lbl.st{font-size:15px;letter-spacing:.22em}.lo .lbl.ft{display:none}.west .lbl{font-size:13px}.west .lbl.big{font-size:14px}.west .pin{transform:scale(.85)}.cart b{font-size:16px}.rose{width:64px;height:64px;right:8px;top:8px}#map{height:62vh}}
 section{padding:36px 0;border-bottom:1px solid var(--rule)}
 .days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:28px}
 .tl{list-style:none;margin:0;padding:0}
@@ -114,15 +125,15 @@ footer ul{padding-left:18px}
   <button data-z="all">Whole trip</button><button data-z="d1">Sunday</button><button data-z="d2">Monday</button><button data-z="wy">Wyoming wind</button>
  </div>
  <div class="key">
-  <span><i style="background:#1f5fd1"></i>Route</span>
-  <span><i style="background:#f2b705"></i>Sun glare ahead</span>
+  <span><i class="k-r" style="background:#1f5fd1"></i>Route</span>
+  <span><i class="k-g" style="background:#f2b705"></i>Sun glare ahead</span>
   <span><i style="background:#e4572e88;height:12px"></i>High wind</span>
   <span><i style="background:repeating-linear-gradient(90deg,#24344a 0 6px,transparent 6px 10px)"></i>After dark</span>
  </div>
 </div>
 <div id="map" role="region" aria-label="Route map">
- <div class="cart">A Map of the<b>Overland Trail Home</b>From Pinedale in the Wind River country, across the Great Divide Basin &amp; the Platte, to the Falls of the Ohio<br><i>December, 2026</i></div>
- <svg class="rose" viewBox="-60 -60 120 120" aria-hidden="true"><g fill="none" stroke="#4a2e14" stroke-width="1.2"><circle r="44"/><circle r="38"/></g><g fill="#4a2e14"><path d="M0-56 6-6 0 0-6-6z"/><path d="M0 56 6 6 0 0-6 6z" fill="#b79a68"/><path d="M56 0 6 6 0 0 6-6z" fill="#b79a68"/><path d="M-56 0-6 6 0 0-6-6z" fill="#b79a68"/><path d="M28-28 3 0 0 0 0-3z" opacity=".6"/><path d="M-28 28-3 0 0 0 0 3z" opacity=".6"/><path d="M28 28 0 3 0 0 3 0z" opacity=".6"/><path d="M-28-28 0-3 0 0-3 0z" opacity=".6"/></g><text y="-46" text-anchor="middle" font-family="Rye" font-size="13" fill="#6e1c10" dy="-2">N</text></svg>
+ <div class="cart">A New &amp; Accurate Map of the<b>Overland Trail Home</b>From Pinedale in the Wind River country, across the Great Divide Basin &amp; the Platte, to the Falls of the Ohio<br><i>Surveyed for the journey of December, 2026 &middot; Scale of Miles at right</i></div>
+ <svg class="rose" viewBox="-64 -64 128 128" aria-hidden="true"><circle r="46" fill="#efdfb8cc" stroke="#4a2e14" stroke-width="1.4"/><circle r="40" fill="none" stroke="#4a2e14" stroke-width=".7"/><circle r="22" fill="none" stroke="#4a2e14" stroke-width=".6" stroke-dasharray="2 2"/><g stroke="#4a2e14" stroke-width=".6"><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(0)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(10)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(20)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(30)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(40)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(50)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(60)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(70)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(80)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(90)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(100)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(110)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(120)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(130)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(140)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(150)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(160)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(170)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(180)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(190)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(200)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(210)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(220)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(230)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(240)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(250)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(260)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(270)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(280)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(290)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(300)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(310)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(320)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(330)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(340)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(350)"/></g><g fill="#4a2e14" stroke="#4a2e14" stroke-width=".5"><path d="M0-30 4-4 0 0z" transform="rotate(45)" fill="#b39463"/><path d="M0-30-4-4 0 0z" transform="rotate(45)"/><path d="M0-30 4-4 0 0z" transform="rotate(135)" fill="#b39463"/><path d="M0-30-4-4 0 0z" transform="rotate(135)"/><path d="M0-30 4-4 0 0z" transform="rotate(225)" fill="#b39463"/><path d="M0-30-4-4 0 0z" transform="rotate(225)"/><path d="M0-30 4-4 0 0z" transform="rotate(315)" fill="#b39463"/><path d="M0-30-4-4 0 0z" transform="rotate(315)"/><path d="M0-58 6-6 0 0z" transform="rotate(0)" fill="#7a1f12"/><path d="M0-58-6-6 0 0z" transform="rotate(0)" fill="#4a1209"/><path d="M0-58 6-6 0 0z" transform="rotate(90)" fill="#b39463"/><path d="M0-58-6-6 0 0z" transform="rotate(90)" fill="#4a2e14"/><path d="M0-58 6-6 0 0z" transform="rotate(180)" fill="#b39463"/><path d="M0-58-6-6 0 0z" transform="rotate(180)" fill="#4a2e14"/><path d="M0-58 6-6 0 0z" transform="rotate(270)" fill="#b39463"/><path d="M0-58-6-6 0 0z" transform="rotate(270)" fill="#4a2e14"/></g><circle r="3.5" fill="#efdfb8" stroke="#4a2e14"/><text y="-49" text-anchor="middle" font-family="Rye" font-size="12" fill="#7a1f12">N</text><text x="52" y="4" text-anchor="middle" font-family="IM Fell English SC" font-size="10" fill="#4a2e14">E</text><text x="-52" y="4" text-anchor="middle" font-family="IM Fell English SC" font-size="10" fill="#4a2e14">W</text><text y="58" text-anchor="middle" font-family="IM Fell English SC" font-size="10" fill="#4a2e14">S</text></svg>
 </div>
 
 <section class="wrap" id="plan">
@@ -228,13 +239,14 @@ document.getElementById('wx').innerHTML=wx.map(r=>`<tr><td>${r[0]}</td><td>${r[1
 if(window.L&&T){
 const ll=c=>[c[1],c[0]];
 const map=L.map('map',{scrollWheelZoom:false,zoomSnap:0.25,minZoom:3,maxZoom:11,maxBounds:L.latLngBounds(T.bounds).pad(0.05),attributionControl:true});
+L.control.scale({imperial:true,metric:false,position:'bottomright',maxWidth:160}).addTo(map);
 map.attributionControl.setPrefix(false).addAttribution('Terrain: AWS Terrain Tiles · Natural Earth · OSM routing');
 const B=T.bounds;
 const fit=()=>map.fitBounds([[38.0,-110.2],[43.0,-85.6]],{padding:[6,6]});
 const style={
  modern:{img:'terrain-modern.jpg',state:{color:'#5d6b78',weight:1.2,opacity:.7,dashArray:'6 4'},roadI:{color:'#c8462b',weight:2,opacity:.75},roadF:{color:'#8a6d3b',weight:1,opacity:.5},river:{color:'#4a8ec2',weight:1.3,opacity:.8},lake:{color:'#4a8ec2',weight:.5,fillColor:'#9cc7e6',fillOpacity:.9},casing:{color:'#fff',weight:9,opacity:.95},route:{color:'#1f5fd1',weight:5},glareH:{color:'#f2b705',weight:5,opacity:1},glareM:{color:'#f7d56b',weight:5,opacity:1},wind:{color:'#e4572e',weight:22,opacity:.35,lineCap:'round'},dark:{color:'#24344a',weight:2,dashArray:'4 6',opacity:.9}},
- west:{img:'terrain-western.jpg',state:{color:'#6b4a26',weight:1.6,opacity:.6,dashArray:'2 5'},roadI:{color:'#5a3a1a',weight:.9,opacity:.35},roadF:{color:'#5a3a1a',weight:.6,opacity:.18},river:{color:'#3f6a7a',weight:1.6,opacity:.8},lake:{color:'#3f6a7a',weight:1,fillColor:'#a9b9a6',fillOpacity:.8},casing:{color:'#f1e3bf',weight:8,opacity:.8},route:{color:'#7a1f12',weight:3.5,dashArray:'10 5'},glareH:{color:'#c98a12',weight:4,opacity:.95,dashArray:'10 5'},glareM:{color:'#d8b15a',weight:4,opacity:.95,dashArray:'10 5'},wind:{color:'#7a1f12',weight:22,opacity:.18,lineCap:'round'},dark:{color:'#2f2a1c',weight:1.5,dashArray:'2 5',opacity:.8}}};
-const lbl=(c,t,cls)=>L.marker(c,{interactive:false,keyboard:false,icon:L.divIcon({className:'lbl '+(cls||''),html:t.replace(/[&<>]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[x])),iconSize:null,iconAnchor:[-6,8]})});
+ west:{img:'terrain-western.jpg',noWater:1,state:{color:'#4a2e14',weight:1.5,opacity:.6,dashArray:'12 4 2 4'},roadI:{color:'#5a3a1a',weight:1,opacity:.45,dashArray:'2 4'},roadF:null,casing:{color:'#a3341f',weight:10,opacity:.22},route:{color:'#7a1f12',weight:3.2,dashArray:'9 5',lineCap:'butt'},glareH:{color:'#d9a23a',weight:12,opacity:.6,under:1},glareM:{color:'#e3c27a',weight:12,opacity:.55,under:1},wind:{color:'#5a3a1a',weight:26,opacity:.2,lineCap:'round'},dark:{color:'#2e1c0c',weight:1.4,dashArray:'1 5',opacity:.9}}};
+const lbl=(c,t,cls)=>L.marker(c,{interactive:false,keyboard:false,icon:L.divIcon({className:'lbl '+(cls||''),html:t.replace(/[&<>]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[x])),iconSize:null,iconAnchor:(cls||'').includes('off')?[-19,8]:[-6,8]})});
 const stLbl=[['WYOMING',42.6,-107.9],['NEBRASKA',41.75,-99.9],['COLORADO',39.6,-105.8],['KANSAS',38.6,-98.6],['IOWA',41.95,-93.6],['MISSOURI',38.35,-92.6],['ILLINOIS',39.6,-89.3],['INDIANA',39.8,-86.6],['UTAH',39.6,-111.6],['SOUTH DAKOTA',44.4,-100.2],['KENTUCKY',37.6,-85.6]];
 const westNames={WYOMING:'Wyoming Territory',NEBRASKA:'Nebraska',COLORADO:'Colorado',KANSAS:'Kansas',IOWA:'Iowa',MISSOURI:'Missouri',ILLINOIS:'Illinois',INDIANA:'Indiana',UTAH:'Utah',
  'SOUTH DAKOTA':'Dakota',KENTUCKY:'Kentucky'};
@@ -244,26 +256,28 @@ function draw(mode){
  if(group) group.remove();
  group=L.layerGroup().addTo(map);
  L.imageOverlay(S.img,B).addTo(group);
- T.lakes.forEach(l=>L.polygon(l.c.map(ll),S.lake).addTo(group));
- T.rivers.forEach(r=>L.polyline(r.c.map(ll),{...S.river,weight:S.river.weight*(r.s<=4?1.5:1)}).addTo(group));
+ if(!S.noWater){T.lakes.forEach(l=>L.polygon(l.c.map(ll),S.lake).addTo(group));
+ T.rivers.forEach(r=>L.polyline(r.c.map(ll),{...S.river,weight:S.river.weight*(r.s<=4?1.5:1)}).addTo(group));}
  T.states.forEach(s=>s.r.forEach(r=>L.polygon(r.map(ll),{...S.state,fill:false}).addTo(group)));
- T.roads.forEach(r=>L.polyline(r.c.map(ll),r.l==='I'?S.roadI:S.roadF).addTo(group));
+ T.roads.forEach(r=>{const st=r.l==='I'?S.roadI:S.roadF;if(st)L.polyline(r.c.map(ll),st).addTo(group)});
  T.wind.forEach(w=>L.polyline(w.c.map(ll),S.wind).addTo(group));
+ const gl=g=>L.polyline(g.c.map(ll),g.v==='HIGH'?S.glareH:S.glareM).bindTooltip(`${g.v==='HIGH'?'Strong':'Moderate'} sun glare: ${g.t0} to ${g.t1}`,{sticky:true}).addTo(group);
+ if(S.glareH.under)T.glare.forEach(gl);
  L.polyline(T.route.map(ll),S.casing).addTo(group);
  L.polyline(T.route.map(ll),S.route).addTo(group);
- T.glare.forEach(g=>L.polyline(g.c.map(ll),g.v==='HIGH'?S.glareH:S.glareM).bindTooltip(`${g.v==='HIGH'?'Strong':'Moderate'} sun glare: ${g.t0} to ${g.t1}`,{sticky:true}).addTo(group));
+ if(!S.glareH.under)T.glare.forEach(g=>L.polyline(g.c.map(ll),g.v==='HIGH'?S.glareH:S.glareM).bindTooltip(`${g.v==='HIGH'?'Strong':'Moderate'} sun glare: ${g.t0} to ${g.t1}`,{sticky:true}).addTo(group));
  T.dark.forEach(g=>L.polyline(g.c.map(ll),S.dark).bindTooltip(`After dark: ${g.t0} to ${g.t1}`,{sticky:true}).addTo(group));
  stLbl.forEach(s=>lbl([s[1],s[2]],mode==='west'?westNames[s[0]]:s[0],'st').addTo(group));
  const near=c=>T.route.some(r=>Math.hypot((r[0]-c[0])*0.77,r[1]-c[1])<(mode==='west'?0.9:1.4));
  const towns=[['Pinedale',-109.861,42.867],['Farson',-109.452,42.109],['Rock Springs',-109.203,41.587],['Rawlins',-107.239,41.791],['Laramie',-105.591,41.311],['Sidney',-102.977,41.143],['Ogallala',-101.72,41.128],['North Platte',-100.765,41.123],['Kearney',-99.081,40.699],['York',-97.59,40.868],['Nebraska City',-95.86,40.676],['Mt. Vernon',-88.903,38.317],['Jeffersonville',-85.737,38.277]];
- const have=new Set(towns.map(t=>t[0])),small=new Set(['Farson','Ogallala','York','Nebraska City','Mt. Vernon']);
- T.places.filter(p=>p.p>(mode==='west'?100000:50000)&&near(p.c)&&!have.has(p.n)).concat(towns.map(t=>({n:t[0],p:0,c:[t[1],t[2]]}))).forEach(p=>{L.circleMarker(ll(p.c),{radius:p.p>500000?4:3,color:mode==='west'?'#3b2410':'#1d2a36',weight:1,fillColor:mode==='west'?'#3b2410':'#fff',fillOpacity:1}).addTo(group);lbl(ll(p.c),p.n,p.p>500000?'big':(small.has(p.n)||(p.p&&p.p<150000)?'sm':'')).addTo(group)});
+ const pinned=new Set(['Pinedale','Rawlins','Sidney','Kearney','Lincoln','Mt. Vernon','Jeffersonville','St. Joseph']),have=new Set(towns.map(t=>t[0])),small=new Set(['Farson','Ogallala','York','Nebraska City','Mt. Vernon']);
+ T.places.filter(p=>p.p>(mode==='west'?100000:50000)&&near(p.c)&&!have.has(p.n)).concat(towns.map(t=>({n:t[0],p:0,c:[t[1],t[2]]}))).forEach(p=>{if(mode==='west')L.marker(ll(p.c),{interactive:false,keyboard:false,icon:L.divIcon({className:'',html:`<i class="tw ${p.p>500000?'big':''}"></i>`,iconSize:[10,10],iconAnchor:[5,5]})}).addTo(group);else L.circleMarker(ll(p.c),{radius:p.p>500000?4:3,color:'#1d2a36',weight:1,fillColor:'#fff',fillOpacity:1}).addTo(group);lbl(ll(p.c),p.n,(p.p>500000?'big':(small.has(p.n)||(p.p&&p.p<150000)?'sm':''))+(pinned.has(p.n)?' off':'')).addTo(group)});
  if(mode==='west'){
-  [['Great Divide Basin',42.35,-108.6],['Medicine Bow Mts.',40.95,-106.9],['Sand Hills',42.15,-101.2],['Platte River',40.45,-99.9],['Missouri River',38.35,-93.0],['Mississippi River',37.75,-90.55],['Ohio River',37.7,-87.3],['Wind River Range',43.4,-109.9]].forEach(x=>lbl([x[1],x[2]],x[0],'st').addTo(group));
+  [['Great Divide Basin',42.35,-108.6,'ft'],['Medicine Bow Mts.',40.95,-106.9,'ft'],['Front Range',39.9,-106.2,'ft'],['Sand Hills',42.15,-101.2,'ft'],['The Great Plains',39.4,-101.4,'ft'],['Ozark Plateau',37.5,-92.6,'ft'],['Platte River',40.45,-99.9,'rv'],['Missouri River',38.35,-93.0,'rv'],['Mississippi River',37.75,-90.55,'rv'],['Ohio River',37.7,-87.3,'rv'],['Wind River Range',43.4,-109.9,'ft'],['Laramie Plains',41.75,-105.95,'ft sm']].forEach(x=>lbl([x[1],x[2]],x[0],x[3]).addTo(group));
  }
  T.miles.forEach(m=>L.circleMarker([m[1],m[0]],{radius:2.5,color:mode==='west'?'#7a1f12':'#1f5fd1',weight:1,fillColor:'#fff',fillOpacity:1}).bindTooltip(`Mile ${m[2]}`).addTo(group));
  stops.forEach(s=>L.marker(s.ll,{icon:L.divIcon({className:'',html:`<div class="pin ${s.k}"><span>${s.s}</span></div>`,iconSize:[28,28],iconAnchor:[14,14]}),keyboard:true,title:s.n}).bindPopup(`<b>${s.n}</b><br>${s.t}<br>${s.d}`).addTo(group));
- document.getElementById('map').classList.toggle('west',mode==='west');
+ document.getElementById('map').classList.toggle('west',mode==='west');document.body.classList.toggle('wm',mode==='west');
  document.getElementById('b-modern').setAttribute('aria-pressed',mode==='modern');
  document.getElementById('b-west').setAttribute('aria-pressed',mode==='west');
 }

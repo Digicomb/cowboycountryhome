@@ -118,8 +118,8 @@ footer ul{padding-left:18px}
 
 <div class="wrap mapbar">
  <div class="seg" role="group" aria-label="Map style">
-  <button id="b-modern" aria-pressed="true">Modern detail</button>
-  <button id="b-west" aria-pressed="false">Old western map</button>
+  <button id="b-west" aria-pressed="true">Old western map</button>
+  <button id="b-modern" aria-pressed="false">Modern detail</button>
  </div>
  <div class="seg" role="group" aria-label="Zoom to">
   <button data-z="all">Whole trip</button><button data-z="d1">Sunday</button><button data-z="d2">Monday</button><button data-z="wy">Wyoming wind</button>
@@ -284,7 +284,7 @@ function draw(mode){
 const zc=()=>{const c=document.getElementById('map').classList,z=map.getZoom();c.toggle('lo',z<6);c.toggle('vlo',z<4.75)};
 const views={all:null,d1:[[40.4,-110.3],[43.1,-96.4]],d2:[[37.8,-96.9],[41.0,-85.4]],wy:[[40.9,-110.1],[43.1,-104.5]]};
 document.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{touched=true;const v=views[b.dataset.z];v?map.fitBounds(v,{padding:[8,8]}):fit();document.getElementById('map').scrollIntoView({behavior:'smooth',block:'nearest'})});map.on('zoomend',zc);
-const pick=()=>draw(location.hash==='#western'?'west':'modern');
+const pick=()=>draw(location.hash==='#modern'?'modern':'west');
 document.getElementById('b-modern').onclick=()=>{history.replaceState(null,'','#modern');draw('modern')};
 document.getElementById('b-west').onclick=()=>{history.replaceState(null,'','#western');draw('west')};
 addEventListener('hashchange',pick);

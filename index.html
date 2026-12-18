@@ -142,7 +142,7 @@ footer ul{padding-left:18px}
 <div class="wrap trk">
  <div id="clock" class="clock" aria-live="polite"></div>
  <button id="b-me" class="tb" aria-pressed="false">Show where I am</button>
- <button id="b-check" class="tb acc">Check in</button>
+ <button id="b-check" class="tb acc" hidden>Check in</button>
  <span id="seen" aria-live="polite">Loading check-ins…</span>
 </div>
 <form id="ckform" class="wrap ckf" hidden>
@@ -408,6 +408,8 @@ const form=document.getElementById('ckform'),msg=document.getElementById('ck-msg
 const getCode=()=>{try{return localStorage.getItem('cch-code')||''}catch(e){return ''}},setCode=v=>{try{v?localStorage.setItem('cch-code',v):localStorage.removeItem('cch-code')}catch(e){}};
 document.getElementById('b-check').onclick=()=>{form.hidden=false;codeWrap.hidden=!!getCode();msg.textContent='';msg.className='';document.getElementById('ck-note').focus()};
 document.getElementById('ck-cancel').onclick=()=>{form.hidden=true};
+const bCheck=document.getElementById('b-check');bCheck.hidden=!getCode();
+if(location.hash==='#setup'){bCheck.hidden=false;bCheck.click();msg.textContent='Set up this phone: enter the check-in code, then tap Send check-in.'}
 form.addEventListener('submit',e=>{e.preventDefault();
  const code=(getCode()||codeIn.value).trim().toUpperCase();
  if(!code){codeWrap.hidden=false;msg.className='err';msg.textContent='Enter the check-in code first.';codeIn.focus();return}
@@ -419,7 +421,7 @@ form.addEventListener('submit',e=>{e.preventDefault();
    const r=await fetch(SB+'/rest/v1/rpc/cch_checkin',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_code:code,p_lat:p.coords.latitude,p_lon:p.coords.longitude,p_accuracy:Math.round(p.coords.accuracy),p_note:document.getElementById('ck-note').value})});
    const j=await r.json().catch(()=>({}));
    if(!r.ok){const m=String(j.message||'');if(/bad code/.test(m)){setCode('');codeWrap.hidden=false;codeIn.value='';throw new Error('That code didn\u2019t work. Check it and try again.')}throw new Error(/wait a minute/.test(m)?'Already checked in a moment ago. Try again in a minute.':/outside/.test(m)?'That location is outside the trip area.':'Check-in failed. Try again in a moment.')}
-   setCode(code);codeWrap.hidden=true;document.getElementById('ck-note').value='';
+   setCode(code);codeWrap.hidden=true;bCheck.hidden=false;if(location.hash==='#setup')history.replaceState(null,'',location.pathname);document.getElementById('ck-note').value='';
    msg.className='';msg.textContent='Checked in at '+fmt(j)+'. Thanks!';await loadTrail();setTimeout(()=>{form.hidden=true},4000);
   }catch(err){msg.className='err';msg.textContent=err.message}
   finally{send.disabled=false}

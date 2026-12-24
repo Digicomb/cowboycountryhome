@@ -142,17 +142,8 @@ footer ul{padding-left:18px}
 <div class="wrap trk">
  <div id="clock" class="clock" aria-live="polite"></div>
  <button id="b-me" class="tb" aria-pressed="false">Show where I am</button>
- <button id="b-check" class="tb acc" hidden>Check in</button>
- <span id="seen" aria-live="polite">Loading check-ins…</span>
+ <span id="seen" aria-live="polite"></span>
 </div>
-<form id="ckform" class="wrap ckf" hidden>
- <label for="ck-note">Note, optional</label>
- <input id="ck-note" maxlength="140" placeholder="Fuel in Sidney, all good" autocomplete="off">
- <span id="ck-codewrap" hidden><label for="ck-code">Check-in code</label><input id="ck-code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX"></span>
- <button type="submit" class="tb acc" id="ck-send">Send check-in</button>
- <button type="button" class="tb" id="ck-cancel">Cancel</button>
- <span id="ck-msg" aria-live="polite"></span>
-</form>
 <div class="wrap mapbar">
  <div class="seg" role="group" aria-label="Map style">
   <button id="b-west" aria-pressed="true">Old western map</button>
@@ -289,7 +280,7 @@ L.control.scale({imperial:true,metric:false,position:'bottomright',maxWidth:160}
 map.attributionControl.setPrefix(false).addAttribution('Terrain: AWS Terrain Tiles · Natural Earth · OSM routing');
 const B=T.bounds;
 const fit=()=>map.fitBounds([[38.0,-110.2],[43.0,-85.6]],{padding:[6,6]});
-const fit0=()=>innerWidth<600?map.fitBounds(Date.now()>=Date.UTC(2026,11,21,10,0)?[[37.8,-96.9],[41.0,-85.4]]:[[40.4,-110.3],[43.1,-96.4]],{padding:[6,6]}):fit();
+const fit0=fit;
 const style={
  modern:{img:'terrain-modern.jpg',state:{color:'#5d6b78',weight:1.2,opacity:.7,dashArray:'6 4'},roadI:{color:'#c8462b',weight:2,opacity:.75},roadF:{color:'#8a6d3b',weight:1,opacity:.5},river:{color:'#4a8ec2',weight:1.3,opacity:.8},lake:{color:'#4a8ec2',weight:.5,fillColor:'#9cc7e6',fillOpacity:.9},casing:{color:'#fff',weight:9,opacity:.95},route:{color:'#1f5fd1',weight:5},glareH:{color:'#f2b705',weight:5,opacity:1},glareM:{color:'#f7d56b',weight:5,opacity:1},wind:{color:'#e4572e',weight:22,opacity:.35,lineCap:'round'},dark:{color:'#24344a',weight:2,dashArray:'4 6',opacity:.9}},
  west:{img:'terrain-western.jpg',noWater:1,state:{color:'#4a2e14',weight:1.5,opacity:.6,dashArray:'12 4 2 4'},roadI:{color:'#5a3a1a',weight:1,opacity:.45,dashArray:'2 4'},roadF:null,casing:{color:'#a3341f',weight:10,opacity:.22},route:{color:'#7a1f12',weight:3.2,dashArray:'9 5',lineCap:'butt'},glareH:{color:'#d9a23a',weight:12,opacity:.6,under:1},glareM:{color:'#e3c27a',weight:12,opacity:.55,under:1},wind:{color:'#5a3a1a',weight:26,opacity:.2,lineCap:'round'},dark:{color:'#2e1c0c',weight:1.4,dashArray:'1 5',opacity:.9}}};
@@ -340,7 +331,6 @@ map.on('click',()=>map.scrollWheelZoom.enable());map.getContainer().addEventList
 let touched=false;['pointerdown','keydown'].forEach(e=>map.getContainer().addEventListener(e,()=>touched=true,{passive:true}));
 const ro=new ResizeObserver(()=>{map.invalidateSize();if(!touched)fit0()});ro.observe(map.getContainer());
 /* ---- live: where am I + check-ins ---- */
-const SB='https://trpfvlxoxsprjzenuhti.supabase.co',KEY='sb_publishable_bCCBqRlktzqNmxtHXv2gRQ_NBcW0Qgr';
 map.createPane('live');map.getPane('live').style.zIndex=640;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hv=(a,b)=>{const R=3958.8,r=Math.PI/180,dl=(b[1]-a[1])*r,dn=(b[0]-a[0])*r,x=Math.sin(dl/2)**2+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
@@ -348,8 +338,7 @@ const cum=[0];for(let i=1;i<T.route.length;i++)cum.push(cum[i-1]+hv(T.route[i-1]
 const SC=1503/cum[cum.length-1];
 const stopMi=[[206,'Rawlins'],[454,'Sidney, NE'],[668,'Kearney, NE'],[793,'Lincoln (hotel)'],[939,'St. Joseph, MO'],[1141,'Kingdom City, MO'],[1318,'Mt. Vernon, IL'],[1503,'home']];
 function where(lon,lat){let best=1e9,bi=0;for(let i=0;i<T.route.length;i++){const d=hv([lon,lat],T.route[i]);if(d<best){best=d;bi=i}}const mi=Math.round(cum[bi]*SC);const nx=stopMi.find(s=>s[0]>mi+2);return{mi,off:best,next:nx}}
-const fmt=iso=>{const d=new Date(iso);return d.toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit',timeZoneName:'short'})};
-const ago=iso=>{const m=Math.round((Date.now()-new Date(iso))/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.floor(m/60)+' h '+(m%60)+' min ago':Math.floor(m/1440)+' days ago'};
+const fmt=(iso,tz)=>new Date(iso).toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short',timeZone:tz});
 function desc(w){return w.off>15?`about ${Math.round(w.off)} mi off the planned route`:`near mile ${w.mi} of 1,503`+(w.next?` · ${w.next[0]-w.mi} mi to ${w.next[1]}`:'')}
 // you are here
 let watch=null,meMk=null,meAcc=null,firstFix=true;const panel=document.getElementById('mepanel'),bMe=document.getElementById('b-me');
@@ -366,67 +355,39 @@ bMe.onclick=()=>{
   if(firstFix){firstFix=false;touched=true;map.setView(c,Math.max(map.getZoom(),7))}
  },e=>{panel.hidden=false;panel.textContent=e.code===1?'Location is blocked for this site. Allow it in your browser\u2019s settings, then try again.':'Couldn\u2019t get a location fix yet. Try again in a moment.';if(e.code===1){navigator.geolocation.clearWatch(watch);watch=null;bMe.setAttribute('aria-pressed','false');bMe.textContent='Show where I am'}},{enableHighAccuracy:true,maximumAge:15000,timeout:30000});
 };
-// trail of check-ins
-const PLAN=[[0,0],[15,16],[32,32],[48,47],[64,63],[81,78],[97,94],[114,109],[126,120],[140,131],[153,142],[166,152],[184,167],[201,183],[220,239],[233,250],[245,260],[263,276],[281,291],[298,306],[316,321],[328,332],[346,347],[358,357],[370,367],[383,378],[395,388],[414,404],[432,419],[449,434],[462,465],[474,476],[487,487],[505,502],[517,513],[535,528],[552,543],[565,554],[583,570],[595,580],[613,595],[631,611],[649,626],[661,637],[679,697],[697,713],[710,723],[727,739],[745,754],[762,769],[780,784],[793,1290],[808,1305],[824,1320],[841,1335],[856,1351],[873,1366],[885,1377],[902,1392],[920,1407],[937,1422],[954,1457],[970,1472],[986,1487],[1002,1503],[1018,1519],[1035,1534],[1051,1549],[1068,1565],[1085,1580],[1104,1598],[1120,1614],[1136,1629],[1153,1684],[1169,1700],[1186,1715],[1199,1730],[1213,1745],[1227,1760],[1241,1775],[1254,1790],[1270,1806],[1286,1821],[1303,1836],[1319,1871],[1335,1886],[1351,1901],[1368,1917],[1385,1932],[1401,1947],[1418,1962],[1434,1978],[1451,1993],[1467,2008],[1483,2023],[1498,2038],[1502,2043],[1503,2047]],T0=Date.UTC(2026,11,20,15,30),SUN4=Date.UTC(2026,11,20,11,0),ARR=T0+PLAN[PLAN.length-1][1]*60000;
+// his check-ins, saved into the page as a keepsake (positions rounded to about half a mile)
+const TRAIL=[
+{"t": "2026-12-20T15:12:09Z", "lat": 42.87, "lon": -109.85, "tz": "America/Denver", "place": "Pinedale, WY", "note": "Leaving work now geting gas and food"},
+{"t": "2026-12-20T17:23:54Z", "lat": 41.62, "lon": -109.11, "tz": "America/Denver", "place": "Rock Springs, WY", "note": "Just left Rock springs getting check"},
+{"t": "2026-12-20T18:55:29Z", "lat": 41.74, "lon": -106.77, "tz": "America/Denver", "place": "East of Rawlins, WY", "note": "Passed Rawlings had 3/4of tank so kept driving"},
+{"t": "2026-12-20T19:59:05Z", "lat": 41.3, "lon": -105.59, "tz": "America/Denver", "place": "Laramie, WY", "note": "In Laramie geting food type and restroom"},
+{"t": "2026-12-20T21:55:37Z", "lat": 41.12, "lon": -103.03, "tz": "America/Denver", "place": "Sidney, NE", "note": "Passed Sydney"},
+{"t": "2026-12-21T00:02:25Z", "lat": 40.85, "lon": -99.99, "tz": "America/Chicago", "place": "Near Cozad, NE", "note": "Fuel"},
+{"t": "2026-12-21T00:31:26Z", "lat": 40.69, "lon": -99.53, "tz": "America/Chicago", "place": "Near Overton, NE", "note": ""},
+{"t": "2026-12-21T02:20:04Z", "lat": 40.82, "lon": -97.16, "tz": "America/Chicago", "place": "West of Lincoln, NE", "note": ""},
+{"t": "2026-12-21T02:39:06Z", "lat": 40.79, "lon": -96.74, "tz": "America/Chicago", "place": "Lincoln, NE", "note": "Made it thru Lincon Nebraska"},
+{"t": "2026-12-21T05:40:25Z", "lat": 39.27, "lon": -94.67, "tz": "America/Chicago", "place": "Kansas City, MO", "note": "Hotel in Kannsas city"},
+{"t": "2026-12-21T12:23:10Z", "lat": 39.25, "lon": -94.66, "tz": "America/Chicago", "place": "Kansas City, MO", "note": "Leaving ks city"},
+{"t": "2026-12-21T15:04:57Z", "lat": 38.91, "lon": -91.54, "tz": "America/Chicago", "place": "East of Kingdom City, MO", "note": "Fuel"},
+{"t": "2026-12-21T16:04:39Z", "lat": 38.77, "lon": -90.49, "tz": "America/Chicago", "place": "St. Louis area, MO", "note": "Saint Louis"},
+{"t": "2026-12-21T18:23:24Z", "lat": 38.22, "lon": -87.96, "tz": "America/Chicago", "place": "Indiana state line", "note": "Crossed into Indiana"},
+{"t": "2026-12-21T19:52:18Z", "lat": 38.25, "lon": -86.26, "tz": "America/New_York", "place": "Harrison County, IN", "note": "Harison county"}
+];
+const PLAN=[[0,0],[15,16],[32,32],[48,47],[64,63],[81,78],[97,94],[114,109],[126,120],[140,131],[153,142],[166,152],[184,167],[201,183],[220,239],[233,250],[245,260],[263,276],[281,291],[298,306],[316,321],[328,332],[346,347],[358,357],[370,367],[383,378],[395,388],[414,404],[432,419],[449,434],[462,465],[474,476],[487,487],[505,502],[517,513],[535,528],[552,543],[565,554],[583,570],[595,580],[613,595],[631,611],[649,626],[661,637],[679,697],[697,713],[710,723],[727,739],[745,754],[762,769],[780,784],[793,1290],[808,1305],[824,1320],[841,1335],[856,1351],[873,1366],[885,1377],[902,1392],[920,1407],[937,1422],[954,1457],[970,1472],[986,1487],[1002,1503],[1018,1519],[1035,1534],[1051,1549],[1068,1565],[1085,1580],[1104,1598],[1120,1614],[1136,1629],[1153,1684],[1169,1700],[1186,1715],[1199,1730],[1213,1745],[1227,1760],[1241,1775],[1254,1790],[1270,1806],[1286,1821],[1303,1836],[1319,1871],[1335,1886],[1351,1901],[1368,1917],[1385,1932],[1401,1947],[1418,1962],[1434,1978],[1451,1993],[1467,2008],[1483,2023],[1498,2038],[1502,2043],[1503,2047]],T0=Date.UTC(2026,11,20,15,30);
 const plannedAt=m=>{for(let i=0;i<PLAN.length-1;i++){const a=PLAN[i],b=PLAN[i+1];if(m>=a[0]&&m<=b[0]){const f=b[0]===a[0]?0:(m-a[0])/(b[0]-a[0]);return T0+(a[1]+f*(b[1]-a[1]))*60000}}return null};
 const dur=ms=>{const m=Math.max(0,Math.round(ms/60000)),d=Math.floor(m/1440),hh=Math.floor(m%1440/60),mm=m%60;return (d?d+' d ':'')+(d||hh?hh+' h ':'')+mm+' min'};
-let lastRows=[];const clock=document.getElementById('clock');
-function renderClock(){
- const now=Date.now(),rows=lastRows.filter(r=>new Date(r.created_at)>=SUN4),depRow=rows[0];
- const dep=depRow?+new Date(depRow.created_at):(now>=T0?T0:null);
- if(!dep){clock.innerHTML=`Trip clock: leaves Pinedale ${esc(fmt(new Date(T0).toISOString()))}<small>Starts ${esc(dur(T0-now))} from now, or at his first check-in Sunday morning.</small>`;return}
- const last=rows[rows.length-1],w=last?where(last.lon,last.lat):null;
- if(w&&w.mi>=1495){clock.innerHTML=`<span class="ok">Home!</span> Trip took ${esc(dur(+new Date(last.created_at)-dep))}<small>Left ${esc(fmt(new Date(dep).toISOString()))}, arrived ${esc(fmt(last.created_at))}.</small>`;return}
- let delta,why;
- if(last&&w.off<=15&&w.mi>3&&Math.abs(w.mi-793)>6){delta=(+new Date(last.created_at)-plannedAt(w.mi))/60000;why=`at his last check-in, mile ${w.mi}`}
- else if(last&&Math.abs(w.mi-793)<=6){delta=0;why='overnight stop in Lincoln'}
- else{delta=(dep-T0)/60000;why=depRow?'based on his departure time':'no check-ins yet, so going by the schedule'}
- const s=Math.abs(delta)<10?'<span class="ok">right on plan</span>':`<span class="${delta>0?'late':'ok'}">about ${esc(dur(Math.abs(delta)*60000))} ${delta>0?'behind':'ahead of'} plan</span>`;
- const day=now>=Date.UTC(2026,11,21,10,0)?'Day 2':'Day 1';
- clock.innerHTML=`${day}: ${esc(dur(now-dep))} since he left Pinedale · ${s}<small>Estimated home ${esc(fmt(new Date(ARR+(Math.abs(w?.mi-793)<=6?0:delta*60000)).toISOString()))} (${esc(why)}). Clock started ${esc(fmt(new Date(dep).toISOString()))}${depRow?' at his first Sunday check-in':', the planned departure'}.</small>`;
-}
-setInterval(renderClock,30000);
 const trail=L.layerGroup().addTo(map);const seen=document.getElementById('seen');
-async function loadTrail(){
- try{
-  const r=await fetch(SB+'/rest/v1/rpc/cch_trail',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:'{}'});
-  if(!r.ok)throw new Error(r.status);
-  const rows=await r.json();lastRows=rows;renderClock();trail.clearLayers();
-  if(!rows.length){seen.textContent='No check-ins yet.';return}
-  const west=document.getElementById('map').classList.contains('west');
-  L.polyline(rows.map(x=>[x.lat,x.lon]),{pane:'live',color:west?'#2e1c0c':'#13804a',weight:3,dashArray:'2 7',lineCap:'round'}).addTo(trail);
-  rows.forEach((x,i)=>{const last=i===rows.length-1,w=where(x.lon,x.lat);
-   const tip=`<b>${last?'Last check-in':'Check-in'}</b><br>${esc(fmt(x.created_at))} (${esc(ago(x.created_at))})<br>${esc(desc(w))}${x.note?'<br>\u201c'+esc(x.note)+'\u201d':''}`;
-   L.marker([x.lat,x.lon],{pane:'live',title:last?'Last check-in':'Check-in',icon:L.divIcon({className:'',html:last?'<div class="seen">\u2605</div>':'<div class="ckdot"></div>',iconSize:last?[30,30]:[14,14],iconAnchor:last?[15,15]:[7,7]})}).bindPopup(tip).addTo(trail)});
-  const l=rows[rows.length-1],w=where(l.lon,l.lat);
-  seen.innerHTML=`Last check-in: <b>${esc(fmt(l.created_at))}</b> (${esc(ago(l.created_at))}), ${esc(desc(w))}${l.note?' \u2014 \u201c'+esc(l.note)+'\u201d':''}`;
- }catch(e){seen.textContent='Couldn\u2019t load check-ins right now.';renderClock()}
+function drawTrail(){
+ trail.clearLayers();const west=document.getElementById('map').classList.contains('west');
+ L.polyline(TRAIL.map(x=>[x.lat,x.lon]),{pane:'live',color:west?'#2e1c0c':'#13804a',weight:3,dashArray:'2 7',lineCap:'round',interactive:false}).addTo(trail);
+ TRAIL.forEach((x,i)=>{const last=i===TRAIL.length-1;
+  const tip=`<b>${esc(x.place)}</b><br>${esc(fmt(x.t,x.tz))}<br>Mile ${where(x.lon,x.lat).mi.toLocaleString('en-US')} of 1,503${x.note?'<br>\u201c'+esc(x.note)+'\u201d':''}`;
+  L.marker([x.lat,x.lon],{pane:'live',title:x.place,icon:L.divIcon({className:'',html:last?'<div class="seen">\u2605</div>':'<div class="ckdot"></div>',iconSize:last?[30,30]:[14,14],iconAnchor:last?[15,15]:[7,7]})}).bindPopup(tip).addTo(trail)});
 }
-window.__trail=loadTrail;loadTrail();setInterval(loadTrail,120000);addEventListener('visibilitychange',()=>{if(!document.hidden)loadTrail()});
-// check in
-const form=document.getElementById('ckform'),msg=document.getElementById('ck-msg'),codeWrap=document.getElementById('ck-codewrap'),codeIn=document.getElementById('ck-code'),send=document.getElementById('ck-send');
-const getCode=()=>{try{return localStorage.getItem('cch-code')||''}catch(e){return ''}},setCode=v=>{try{v?localStorage.setItem('cch-code',v):localStorage.removeItem('cch-code')}catch(e){}};
-document.getElementById('b-check').onclick=()=>{form.hidden=false;codeWrap.hidden=!!getCode();msg.textContent='';msg.className='';document.getElementById('ck-note').focus()};
-document.getElementById('ck-cancel').onclick=()=>{form.hidden=true};
-const bCheck=document.getElementById('b-check');bCheck.hidden=!getCode();
-if(location.hash==='#setup'){bCheck.hidden=false;bCheck.click();msg.textContent='Set up this phone: enter the check-in code, then tap Send check-in.'}
-form.addEventListener('submit',e=>{e.preventDefault();
- const code=(getCode()||codeIn.value).trim().toUpperCase();
- if(!code){codeWrap.hidden=false;msg.className='err';msg.textContent='Enter the check-in code first.';codeIn.focus();return}
- if(!navigator.geolocation){msg.className='err';msg.textContent='This browser can\u2019t share its location.';return}
- send.disabled=true;msg.className='';msg.textContent='Getting your location…';
- navigator.geolocation.getCurrentPosition(async p=>{
-  msg.textContent='Sending…';
-  try{
-   const r=await fetch(SB+'/rest/v1/rpc/cch_checkin',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_code:code,p_lat:p.coords.latitude,p_lon:p.coords.longitude,p_accuracy:Math.round(p.coords.accuracy),p_note:document.getElementById('ck-note').value})});
-   const j=await r.json().catch(()=>({}));
-   if(!r.ok){const m=String(j.message||'');if(/bad code/.test(m)){setCode('');codeWrap.hidden=false;codeIn.value='';throw new Error('That code didn\u2019t work. Check it and try again.')}throw new Error(/wait a minute/.test(m)?'Already checked in a moment ago. Try again in a minute.':/outside/.test(m)?'That location is outside the trip area.':'Check-in failed. Try again in a moment.')}
-   setCode(code);codeWrap.hidden=true;bCheck.hidden=false;if(location.hash==='#setup')history.replaceState(null,'',location.pathname);document.getElementById('ck-note').value='';
-   msg.className='';msg.textContent='Checked in at '+fmt(j)+'. Thanks!';await loadTrail();setTimeout(()=>{form.hidden=true},4000);
-  }catch(err){msg.className='err';msg.textContent=err.message}
-  finally{send.disabled=false}
- },e=>{send.disabled=false;msg.className='err';msg.textContent=e.code===1?'Location is blocked for this site. Allow it in your browser\u2019s settings, then try again.':'Couldn\u2019t get a location fix. Try again in a moment.'},{enableHighAccuracy:true,timeout:30000,maximumAge:60000});
-});
+window.__trail=drawTrail;drawTrail();
+{const a=TRAIL[0],b=TRAIL[TRAIL.length-1],mi=where(b.lon,b.lat).mi,early=plannedAt(mi)-new Date(b.t);
+ document.getElementById('clock').innerHTML=`${mi.toLocaleString('en-US')} miles in ${esc(dur(new Date(b.t)-new Date(a.t)))}, about ${Math.round(early/3600000)} hours ahead of plan<small>Left ${esc(a.place)} ${esc(fmt(a.t,a.tz))}. Last check-in: ${esc(b.place)}, ${esc(fmt(b.t,b.tz))}, about ${1503-mi} miles from home.</small>`;
+ seen.textContent=`His ${TRAIL.length} check-ins are saved on the map. Tap a dot for the place, time and note.`}
 
 }
 }
